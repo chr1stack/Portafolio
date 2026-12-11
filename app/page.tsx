@@ -1,6 +1,9 @@
 "use client";
 
 import Image from "next/image";
+import AnimatedLogo from "./animated-logo";
+import IntroScroll from "./intro-scroll";
+import ProjectGallery from "./project-gallery";
 import type { CSSProperties } from "react";
 import { useEffect, useRef, useState } from "react";
 
@@ -13,9 +16,8 @@ const profile = {
   phone: "+56 9 5174 8432",
   whatsapp: "https://wa.me/56951748432",
   github: "https://github.com/chr1stack",
+  linkedin: "https://www.linkedin.com/in/christofer-v-09825832b",
   cv: "/christofer-villagran-cv.pdf",
-  summary:
-    "Conecto desarrollo frontend, experiencia de usuario y operación real para convertir procesos complejos en sistemas claros.",
 };
 
 const navItems = [
@@ -34,12 +36,6 @@ const heroStack = [
   { name: "WordPress", logo: "/logos/wordpress.svg", color: "#21759b" },
   { name: "Figma", logo: "/logos/figma.svg", color: "#a259ff" },
   { name: "GitHub", logo: "/logos/github.svg", color: "#000000" },
-];
-
-const heroFacts = [
-  ["03", "casos reales"],
-  ["2026", "web actual"],
-  ["ERP", "operación + sistemas"],
 ];
 
 const services = [
@@ -124,7 +120,7 @@ const techWeb = [
     context: "Despliegue continuo, preview environments y hosting frontend.",
   },
   {
-    name: "IA (Claude Code · Codex)",
+    name: "IA (Claude Code y Codex)",
     logo: null,
     color: "#ff4500",
     context: "Desarrollo asistido por IA: scaffolding, revisión y productividad.",
@@ -163,8 +159,10 @@ const projects = [
     number: "01",
     name: "Del Carpio",
     category: "Migración web corporativa",
-    href: "/proyectos/del-carpio",
+    href: "https://delcarpio.cl",
     image: "/projects/del-carpio.webp",
+    imageWidth: 2560,
+    imageHeight: 2200,
     visualTitle: "migration.config.ts",
     visualCode: `from: "WordPress"
 to: "Next.js"
@@ -182,6 +180,8 @@ status: "Pre-lanzamiento"`,
     category: "Plataforma educativa digital",
     href: "https://c3academy.cl",
     image: "/projects/c3academy.webp",
+    imageWidth: 2880,
+    imageHeight: 1800,
     description:
       "Producto educativo con cursos online, podcast, comunidad, expositores y base para dashboard futuro.",
     result:
@@ -194,10 +194,24 @@ status: "Pre-lanzamiento"`,
     category: "Portal institucional",
     href: "https://ftbb.edu.br/",
     image: "/ftbb.png",
+    imageWidth: 1902,
+    imageHeight: 925,
     description:
       "Sitio institucional y soporte digital para una institución educativa en Brasil.",
     result: "Gestión WordPress, contenido, medios digitales y soporte TI.",
     stack: ["WordPress", "SEO", "Contenido digital", "Soporte TI"],
+  },
+  {
+    number: "04",
+    name: "FINANZAS",
+    category: "PWA personal",
+    href: "/proyectos/finanzas",
+    image: "/projects/finanzas/portada.png",
+    imageWidth: 1240,
+    imageHeight: 653,
+    description: "Una aplicación privada para organizar las finanzas familiares desde el móvil.",
+    result: "Cuentas, movimientos, pagos y objetivos reunidos en un espacio compartido.",
+    stack: ["Next.js", "React", "TypeScript", "PostgreSQL"],
   },
 ];
 
@@ -238,14 +252,6 @@ const experience = [
     tools: ["RANDOM ERP", "Producción", "Inventario", "Redes"],
   },
 ];
-
-function BrandMark() {
-  return (
-    <span className="brand-mark" aria-hidden="true">
-      ✦
-    </span>
-  );
-}
 
 function TechLogo({
   name,
@@ -301,10 +307,7 @@ function Header() {
   return (
     <header className="site-header">
       <div className="site-header__inner">
-        <a href="#inicio" className="wordmark" aria-label="Ir al inicio">
-          <BrandMark />
-          <span>{profile.name}</span>
-        </a>
+        <AnimatedLogo />
 
         <nav className="desktop-nav" aria-label="Principal">
           {navItems.map(([label, href]) => (
@@ -348,99 +351,36 @@ function Header() {
 }
 
 function SectionHeading({
-  eyebrow,
   title,
   text,
 }: {
-  eyebrow: string;
   title: string;
   text?: string;
 }) {
   return (
     <div className="section-heading">
-      <p>{eyebrow}</p>
       <h2>{title}</h2>
       {text ? <span>{text}</span> : null}
     </div>
   );
 }
 
-function AbstractProjectVisual({
-  title,
-  code,
-}: {
-  title: string;
-  code: string;
-}) {
-  return (
-    <div className="abstract-project" aria-hidden="true">
-      <div className="abstract-project__shape" />
-      <div className="abstract-project__panel">
-        <span>{title}</span>
-        <code>{code}</code>
-      </div>
-    </div>
-  );
-}
-
-function FadeInCard({
-  children,
-  delay = 0,
-}: {
-  children: React.ReactNode;
-  delay?: number;
-}) {
-  const ref = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    const obs = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          el.classList.add("in-view");
-          obs.disconnect();
-        }
-      },
-      { threshold: 0.12 }
-    );
-    obs.observe(el);
-    return () => obs.disconnect();
-  }, []);
-  return (
-    <div
-      ref={ref}
-      className="fade-card"
-      style={{ "--delay": delay } as CSSProperties}
-    >
-      {children}
-    </div>
-  );
-}
 
 export default function Home() {
   return (
     <main>
       <Header />
+      <IntroScroll />
 
       <section id="inicio" className="hero">
-        <div className="hero__backdrop" aria-hidden="true">
-          C
-        </div>
-
         <div className="hero__content">
           <div className="hero__copy" data-reveal>
             <h1>
               No presento un CV.
               <span>Construyo sistemas digitales.</span>
             </h1>
-            <p className="hero__summary">{profile.summary}</p>
-
             <div className="hero-identity" aria-label="Perfil profesional">
               <strong>Christofer Villagrán Rivera</strong>
-              <span>
-                Desarrollador web frontend con base en UX/UI, soporte TI,
-                sistemas operacionales y resolución de problemas digitales.
-              </span>
             </div>
 
             <div className="hero__actions" aria-label="Acciones principales">
@@ -452,22 +392,13 @@ export default function Home() {
           </div>
 
           <div className="hero__portrait" data-reveal>
-            <div className="hero-seal" aria-hidden="true">
-              <span>· CODE · UX · IMPACT · </span>
-            </div>
             <div className="portrait-cut">
               <Image
-                src="/foto.png"
-                alt="Retrato real de Christofer Villagrán"
+                src="/retrato-estudio-v2.webp"
+                alt="Retrato de Christofer Villagrán sobre fondo de estudio"
                 fill
-                preload
-                className="object-cover object-top grayscale"
-                sizes="(min-width: 1024px) 34vw, 92vw"
+                sizes="(min-width: 1024px) 34vw, (min-width: 601px) 76vw, 92vw"
               />
-            </div>
-            <div className="code-note" aria-label="Resumen técnico">
-              <span>{}</span>
-              <code>frontend · UX · sistemas</code>
             </div>
           </div>
 
@@ -491,104 +422,32 @@ export default function Home() {
               ))}
             </div>
 
-            <div className="hero-facts" aria-label="Resumen profesional">
-              {heroFacts.map(([value, label]) => (
-                <div key={label}>
-                  <strong>{value}</strong>
-                  <span>{label}</span>
-                </div>
-              ))}
-            </div>
           </div>
         </div>
       </section>
 
       <section id="perfil" className="services section-shell">
         <div className="services__intro">
-          <p className="eyebrow">Qué hago</p>
           <h2>Diseño experiencias que también funcionan por dentro.</h2>
         </div>
 
         <div className="service-list">
           {services.map((service) => (
             <article key={service.number}>
-              <span>{service.number}</span>
               <h3>{service.title}</h3>
               <p>{service.description}</p>
-              <b aria-hidden="true">↗</b>
             </article>
           ))}
         </div>
       </section>
 
-      <section className="manifesto section-shell" aria-label="Manifiesto">
-        <p>Tu web no debería verse como una plantilla.</p>
-        <h2>Debe explicar valor antes de que alguien lea todo tu perfil.</h2>
-        <a href="#contacto">Construyamos algo claro</a>
-      </section>
-
-      <section id="proyectos" className="projects section-shell">
-        <SectionHeading
-          eyebrow="Trabajo seleccionado"
-          title="Proyectos presentados como productos reales."
-          text="Menos galería. Más contexto, desafío, solución y resultado verificable."
-        />
-
-        <div className="project-grid">
-          {projects.map((project, i) => (
-            <FadeInCard key={project.name} delay={i * 80}>
-              <article className="project-card">
-                <div className="project-card__media">
-                  {project.image ? (
-                    <Image
-                      src={project.image}
-                      alt={`Captura de pantalla del sitio ${project.name}`}
-                      fill
-                      className="object-cover object-top"
-                      sizes="(min-width: 1024px) 42vw, 92vw"
-                    />
-                  ) : (
-                    <AbstractProjectVisual
-                      title={project.visualTitle ?? project.name}
-                      code={project.visualCode ?? project.description}
-                    />
-                  )}
-                </div>
-                <div className="project-card__body">
-                  <p className="project-card__meta">
-                    {project.number} · {project.category}
-                  </p>
-                  <h3>{project.name}</h3>
-                  <p>{project.description}</p>
-                  <strong>{project.result}</strong>
-                  <ul>
-                    {project.stack.map((item) => (
-                      <li key={item}>{item}</li>
-                    ))}
-                  </ul>
-                  <a
-                    href={project.href}
-                    target={
-                      project.href.startsWith("http") ? "_blank" : undefined
-                    }
-                    rel={
-                      project.href.startsWith("http") ? "noreferrer" : undefined
-                    }
-                  >
-                    Ver proyecto
-                  </a>
-                </div>
-              </article>
-            </FadeInCard>
-          ))}
-        </div>
+      <section id="proyectos" className="projects section-shell" aria-labelledby="proyectos-titulo">
+        <ProjectGallery projects={projects} />
       </section>
 
       <section id="stack" className="stack section-shell">
         <SectionHeading
-          eyebrow="Stack"
-          title="Herramientas con contexto, no logos decorativos."
-          text="Cada tecnología aparece conectada a una situación real de trabajo, producto o soporte."
+          title="Tecnologías y herramientas."
         />
 
         <div className="stack-group stack-group--primary">
@@ -634,9 +493,7 @@ export default function Home() {
 
       <section id="experiencia" className="experience section-shell">
         <SectionHeading
-          eyebrow="Experiencia"
-          title="Resolución de problemas en sistemas reales."
-          text="La parte técnica importa, pero también importa entender operación, personas, datos y continuidad."
+          title="Experiencia en sistemas reales."
         />
 
         <div className="timeline">
@@ -662,7 +519,6 @@ export default function Home() {
 
       <section id="contacto" className="contact section-shell">
         <div>
-          <p className="eyebrow">Contacto</p>
           <h2>Hagamos que tu próximo sistema sea fácil de entender.</h2>
           <p>
             Disponible para proyectos web, mejora de interfaces, soporte técnico
@@ -680,15 +536,17 @@ export default function Home() {
           <a href={profile.github} target="_blank" rel="noreferrer">
             GitHub
           </a>
+          <a href={profile.linkedin} target="_blank" rel="noreferrer">
+            LinkedIn
+          </a>
         </address>
       </section>
 
       <footer className="footer">
         <a href="#inicio" className="wordmark">
-          <BrandMark />
           <span>{profile.name}</span>
         </a>
-        <p>© 2026 · Desarrollo web, UX/UI y sistemas.</p>
+        <p>© 2026 Christofer Villagrán. Desarrollo web, UX/UI y sistemas.</p>
         <div>
           <a href={profile.cv} download>
             CV

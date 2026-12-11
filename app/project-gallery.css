@@ -1,0 +1,130 @@
+.work-gallery {
+  color: var(--ink);
+}
+
+.work-gallery__head h2 {
+  margin: 0;
+  font: 850 2.25rem/1.05 var(--font-heading), Arial, sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0;
+}
+
+.work-gallery__index,
+.work-gallery__stage { display: none; }
+
+.work-gallery__items { display: grid; gap: 1.5rem; margin-top: 1.75rem; }
+.work-gallery__item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 2rem;
+  border-top: 1px solid var(--line);
+  padding-top: 1.5rem;
+}
+.work-gallery__still { min-width: 0; }
+.work-gallery__still img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 25rem;
+  object-fit: contain;
+  object-position: left center;
+}
+.work-gallery__still[data-portrait] img { object-position: center; }
+.work-gallery__details { display: grid; gap: .875rem; align-items: start; }
+.work-gallery__identity h3 {
+  color: var(--ink);
+  margin: 0 0 .35rem;
+  font: 800 1.6rem/1.12 var(--font-heading), Arial, sans-serif;
+  letter-spacing: 0;
+}
+.work-gallery__category, .work-gallery__copy p, .work-gallery__note { margin: 0; }
+.work-gallery__category { font-size: 1rem; line-height: 1.3; font-weight: 650; }
+.work-gallery__copy { max-width: 64ch; font-size: 1rem; line-height: 1.55; }
+.work-gallery__copy .work-gallery__stack, .work-gallery__note {
+  margin-top: .4rem;
+  color: var(--muted);
+  font-size: .875rem;
+  line-height: 1.45;
+}
+.work-gallery__link {
+  display: inline-flex;
+  width: fit-content;
+  min-height: 44px;
+  align-items: center;
+  font-weight: 750;
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--orange-dark);
+  text-decoration-thickness: 2px;
+  text-underline-offset: .32em;
+}
+.work-gallery__link:hover { color: var(--orange-dark); }
+.work-gallery__sr,
+.work-gallery[data-arc] .work-gallery__identity h3 {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (min-width: 1101px) and (hover: hover) and (pointer: fine) {
+  .work-gallery[data-arc] .work-gallery__head {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+  }
+  .work-gallery[data-arc] .work-gallery__index { display: flex; gap: 1.25rem; }
+  .work-gallery__index button {
+    min-height: 44px;
+    padding: .5rem .1rem;
+    border: 0;
+    border-bottom: 2px solid transparent;
+    background: none;
+    font: 650 .95rem/1.2 var(--font-body), Arial, sans-serif;
+    color: var(--muted);
+    cursor: pointer;
+  }
+  .work-gallery__index button:hover, .work-gallery__index button[aria-pressed=true] { color: var(--ink); }
+  .work-gallery__index button[aria-pressed=true] { border-bottom-color: var(--orange-dark); }
+  .work-gallery[data-arc] .work-gallery__stage {
+    display: block;
+    position: relative;
+    width: 100%;
+    aspect-ratio: 2.48;
+    max-height: 59svh;
+    overflow: hidden;
+    margin-top: 1.5rem;
+    scroll-margin-block: 5rem 1.25rem;
+    touch-action: pan-y pinch-zoom;
+    cursor: grab;
+    user-select: none;
+  }
+  .work-gallery__stage:active { cursor: grabbing; }
+  .work-gallery__stage canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+  .work-gallery[data-arc] .work-gallery__items { display: block; margin-top: 1.25rem; }
+  .work-gallery[data-arc] .work-gallery__item { display: block; padding-top: 1.15rem; }
+  .work-gallery[data-arc] .work-gallery__item[data-current=false],
+  .work-gallery[data-arc] .work-gallery__still { display: none; }
+  .work-gallery[data-arc] .work-gallery__details {
+    grid-template-columns: minmax(12rem, .85fr) minmax(0, 1.7fr) auto;
+    gap: 2rem;
+  }
+  .work-gallery[data-arc] .work-gallery__category {
+    font: 750 1.35rem/1.18 var(--font-heading), Arial, sans-serif;
+  }
+  .work-gallery[data-arc] .work-gallery__link { min-height: 2rem; }
+}
+
+@media (max-width: 679px) {
+  .work-gallery__head h2 { font-size: 1.8rem; }
+  .work-gallery__item { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+  .work-gallery__still img { max-height: 28rem; }
+  .work-gallery__details { gap: .6rem; }
+}

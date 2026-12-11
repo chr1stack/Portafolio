@@ -1,0 +1,5 @@
+# Local development and browser test artifacts
+.playwright-cli/
+output/
+dev-server*.log
+*.tsbuildinfo

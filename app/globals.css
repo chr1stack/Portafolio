@@ -209,6 +209,10 @@ button:focus-visible {
   background: var(--orange);
 }
 
+section[id] {
+  scroll-margin-top: 72px;
+}
+
 .hero {
   position: relative;
   overflow: hidden;
@@ -217,9 +221,8 @@ button:focus-visible {
   background:
     linear-gradient(90deg, rgba(7, 7, 7, 0.04) 1px, transparent 1px),
     linear-gradient(rgba(7, 7, 7, 0.04) 1px, transparent 1px),
-    radial-gradient(circle at 76% 42%, rgba(255, 69, 0, 0.22), transparent 27rem),
     var(--paper);
-  background-size: 42px 42px, 42px 42px, auto, auto;
+  background-size: 42px 42px, 42px 42px, auto;
 }
 
 .hero__backdrop {
@@ -310,8 +313,8 @@ button:focus-visible {
   gap: 6px;
   max-width: 520px;
   margin-top: 18px;
-  padding-left: 14px;
-  border-left: 4px solid var(--orange);
+  padding-left: 0;
+  border-left: 0;
 }
 
 .hero-identity strong {
@@ -384,26 +387,13 @@ button:focus-visible {
   inset: 4% 0 0 10%;
   overflow: hidden;
   border: 3px solid var(--ink);
-  background:
-    linear-gradient(135deg, var(--orange) 0 22%, transparent 22% 100%),
-    #111;
+  background: #262321;
   clip-path: polygon(10% 0, 100% 0, 90% 100%, 0 100%);
-  box-shadow: 12px 12px 0 var(--ink);
-}
-
-.portrait-cut::after {
-  position: absolute;
-  inset: 0;
-  content: "";
-  background:
-    linear-gradient(to top, rgba(7, 7, 7, 0.82), transparent 42%),
-    radial-gradient(circle at 44% 35%, transparent, rgba(7, 7, 7, 0.4));
 }
 
 .portrait-cut img {
-  transform: scale(1.04);
-  mix-blend-mode: luminosity;
-  filter: grayscale(1) contrast(1.12);
+  object-fit: cover;
+  object-position: center 20%;
 }
 
 .hero-seal {
@@ -468,7 +458,7 @@ button:focus-visible {
   gap: 16px;
   border-top: 2px solid var(--ink);
   padding-top: 18px;
-  grid-template-columns: minmax(0, 1fr) minmax(300px, 0.55fr);
+  grid-template-columns: minmax(0, 1fr);
   align-items: center;
 }
 
@@ -577,7 +567,7 @@ button:focus-visible {
   gap: 14px;
   padding: 20px 0;
   border-bottom: 1px solid rgba(255, 255, 255, 0.18);
-  grid-template-columns: 56px minmax(0, 0.9fr) minmax(0, 1fr) 34px;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr);
   align-items: center;
 }
 
@@ -676,19 +666,22 @@ button:focus-visible {
 }
 
 /* scroll fade-in — fires once, disabled with prefers-reduced-motion */
-.fade-card {
+.fade-card.reveal-pending,
+.scroll-reveal {
   opacity: 0;
   transform: translateY(28px);
   transition:
     opacity 0.55s ease calc(var(--delay, 0) * 1ms),
     transform 0.55s ease calc(var(--delay, 0) * 1ms);
 }
-.fade-card.in-view {
+.fade-card.in-view,
+.scroll-reveal.in-view {
   opacity: 1;
   transform: translateY(0);
 }
 @media (prefers-reduced-motion: reduce) {
-  .fade-card {
+  .fade-card,
+  .scroll-reveal {
     opacity: 1;
     transform: none;
     transition: none;
@@ -931,7 +924,7 @@ button:focus-visible {
 
 .technology-grid {
   display: grid;
-  gap: 14px;
+  gap: 0 24px;
   margin-top: 16px;
   grid-template-columns: repeat(4, minmax(0, 1fr));
 }
@@ -939,20 +932,12 @@ button:focus-visible {
 .technology-grid article {
   display: grid;
   min-height: 148px;
-  border: 2px solid var(--ink);
-  background: var(--paper-soft);
-  padding: 16px;
-  box-shadow: 5px 5px 0 color-mix(in srgb, var(--brand-color, var(--orange)) 68%, var(--ink));
-  transition:
-    transform 180ms ease,
-    box-shadow 180ms ease,
-    background 180ms ease;
-}
-
-.technology-grid article:hover {
-  transform: translate(-3px, -3px);
-  background: #fff;
-  box-shadow: 9px 9px 0 var(--orange);
+  align-content: start;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  background: transparent;
+  padding: 18px 0;
+  box-shadow: none;
 }
 
 .tech-logo {
@@ -1122,17 +1107,6 @@ button:focus-visible {
   text-transform: uppercase;
 }
 
-[data-reveal] {
-  animation: reveal-up 700ms cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-.hero__portrait[data-reveal] {
-  animation-delay: 120ms;
-}
-
-.hero__bottom[data-reveal] {
-  animation-delay: 220ms;
-}
 
 @keyframes reveal-up {
   from {
@@ -1204,11 +1178,11 @@ button:focus-visible {
   }
 
   .service-list article {
-    grid-template-columns: 48px minmax(0, 1fr) 30px;
+    grid-template-columns: 1fr;
   }
 
   .service-list article p {
-    grid-column: 2 / -1;
+    grid-column: auto;
   }
 
   .project-grid,
@@ -1287,7 +1261,7 @@ button:focus-visible {
 
   .hero-identity {
     margin-top: 14px;
-    padding-left: 11px;
+    padding-left: 0;
   }
 
   .hero-identity strong {
@@ -1309,7 +1283,6 @@ button:focus-visible {
 
   .portrait-cut {
     inset: 0 0 24px 0;
-    box-shadow: 7px 7px 0 var(--ink);
   }
 
   .hero-seal {
